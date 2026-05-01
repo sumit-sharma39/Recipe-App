@@ -1,0 +1,190 @@
+/* Recipedetails.css */
+
+/* ── Back button ── */
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: .875rem;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 99px;
+  padding: 7px 18px;
+  margin-bottom: 32px;
+  transition: color .15s, border-color .15s, background .15s;
+}
+
+.back-btn:hover {
+  color: var(--brand);
+  border-color: var(--brand);
+  background: var(--brand-light);
+}
+
+/* ── Detail hero ── */
+.detail-hero {
+  background: linear-gradient(135deg, #fdf0eb 0%, #fce8de 100%);
+  border: 1px solid #f2d8cc;
+  border-radius: var(--radius-lg);
+  padding: 48px 40px;
+  text-align: center;
+  margin-bottom: 32px;
+  position: relative;
+  overflow: hidden;
+}
+
+.detail-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 70% 30%, rgba(232,93,43,.08) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.detail-emoji {
+  font-size: 5rem;
+  display: block;
+  margin-bottom: 16px;
+  filter: drop-shadow(0 8px 20px rgba(0,0,0,.12));
+}
+
+.detail-category-tag {
+  display: inline-block;
+  background: rgba(255,255,255,.85);
+  backdrop-filter: blur(8px);
+  color: var(--brand);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 99px;
+  border: 1px solid rgba(232,93,43,.25);
+  margin-bottom: 14px;
+}
+
+.detail-title {
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.2;
+  margin-bottom: 18px;
+}
+
+.detail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  font-size: .875rem;
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+
+/* difficulty badge shared from Recipecard.css */
+
+.btn-favorite {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: .9rem;
+  font-weight: 600;
+  padding: 11px 28px;
+  border-radius: 99px;
+  border: 1.5px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  transition: background .15s, border-color .15s, box-shadow .15s, transform .15s;
+}
+
+.btn-favorite:hover {
+  background: var(--brand-light);
+  border-color: var(--brand);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(232,93,43,.2);
+}
+
+/* ── Detail content ── */
+.detail-content {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.ingredients-card,
+.steps-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 28px;
+  box-shadow: var(--shadow-sm);
+}
+
+.ingredients-card h3,
+.steps-card h3 {
+  font-family: 'Lora', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Ingredient rows (also used inline in Recipedetails) */
+.ingredient-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: .9rem;
+  color: var(--text);
+  line-height: 1.5;
+  padding: 6px 0;
+}
+
+.ingredient-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--brand);
+  flex-shrink: 0;
+  opacity: .7;
+}
+
+/* Step rows */
+.step-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: .9rem;
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.step-item:last-child { border-bottom: none; }
+
+.step-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--brand);
+  color: #fff;
+  font-size: .8rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+@media (max-width: 768px) {
+  .detail-content { grid-template-columns: 1fr; }
+  .detail-hero { padding: 32px 20px; }
+}

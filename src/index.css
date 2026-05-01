@@ -1,0 +1,55 @@
+/* App.css */
+
+/* ── Root layout ── */
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Push page content below the sticky navbar */
+main,
+.page {
+  flex: 1;
+}
+
+/* ── Page transition — fade-in on route change ── */
+.page {
+  animation: pageFadeIn 0.2s ease both;
+}
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Scrollbar styling ── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d6cfc8;
+  border-radius: 99px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #b8afa6;
+}
+
+/* ── Selection color ── */
+::selection {
+  background: rgba(232, 93, 43, 0.18);
+  color: var(--text);
+}
